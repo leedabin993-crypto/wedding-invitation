@@ -6,7 +6,7 @@
   <title>허재호 ♡ 이다빈</title>
   <meta property="og:title" content="허재호🤍이다빈, 결혼합니다.">
   <meta property="og:description" content="2027년 4월 11일 일요일 오전 11시">
-  <meta property="og:image" content="images/cover.png">
+  <meta property="og:image" content="images/cover-photo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Herr+Von+Muellerhoff&family=Beau+Rivage&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
@@ -57,7 +57,6 @@
 <section id="parents">
   <div class="sec-bg">
     <div class="sec-bg-color" style="background:#131313;"></div>
-    <img src="images/bg-texture.png" alt="" class="sec-bg-texture parents-texture-opacity">
   </div>
   <div class="parents-top">
     <div class="bird-wrap bird-2">
@@ -96,10 +95,12 @@
 <!-- ⑤ Calendar -->
 <section id="calendar-sec">
   <div class="cal-header">
-    <div class="bird-wrap bird-1">
-      <img src="images/bird-icon.png" alt="" class="bird-sprite">
+    <div class="cal-title-group">
+      <div class="bird-wrap bird-1">
+        <img src="images/bird-icon.png" alt="" class="bird-sprite">
+      </div>
+      <img src="images/svg/save-the-date.svg" alt="" class="save-the-date-img">
     </div>
-    <img src="images/svg/save-the-date.svg" alt="" class="save-the-date-img">
     <div class="cal-info-rows">
       <div class="info-row">
         <div class="icon-clip">
@@ -176,7 +177,7 @@
   </div>
 </section>
 
-<!-- ⑥ Location + Info -->
+<!-- ⑥ Location -->
 <section id="location">
   <div class="location-top">
     <img src="images/svg/location.svg" alt="" class="location-title-img">
@@ -217,7 +218,7 @@
     <div class="info-dark-black"></div>
     <img src="images/dark-couple.jpg" alt="" class="info-dark-img">
   </div>
-  <p class="info-title">Information</p>
+  <img src="images/svg/information.svg" alt="" class="info-title-img">
   <div class="info-box">
     <div class="info-item">
       <h3>주차 안내</h3>
@@ -241,35 +242,55 @@
   </div>
 </section>
 
-<!-- ⑧ Gallery -->
+<!-- ⑧ Photo Book -->
 <section id="gallery">
-  <img src="images/svg/gallery.svg" alt="" class="gallery-title-img">
+  <img src="images/svg/photo-book.svg" alt="" class="gallery-title-img">
   <div class="gallery-layout">
-    <div class="gallery-main"></div>
-    <div class="gallery-thumbs">
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
-      <div class="gallery-thumb"></div>
+    <div class="gallery-main">
+      <img src="images/gallery/g1.jpg" alt="" class="gallery-main-img" id="gallery-main-img">
+    </div>
+    <div class="gallery-thumbs" id="gallery-thumbs">
+      <div class="gallery-thumb active" onclick="selectPhoto(0)">
+        <img src="images/gallery/g1.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(1)">
+        <img src="images/gallery/g2.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(2)">
+        <img src="images/gallery/g3.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(3)">
+        <img src="images/gallery/g4.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(4)">
+        <img src="images/gallery/g5.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(5)">
+        <img src="images/gallery/g6.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(6)">
+        <img src="images/gallery/g7.jpg" alt="">
+      </div>
+      <div class="gallery-thumb" onclick="selectPhoto(7)">
+        <img src="images/gallery/g8.jpg" alt="">
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ⑧ Last -->
+<!-- ⑨ Last -->
 <section id="last">
   <div class="last-top">
-    <div class="bird-wrap bird-last">
-      <img src="images/bird-icon.png" alt="" class="bird-sprite">
+    <div class="last-title-group">
+      <div class="bird-wrap bird-last">
+        <img src="images/bird-icon.png" alt="" class="bird-sprite">
+      </div>
+      <img src="images/svg/celebrate.svg" alt="" class="celebrate-title-img">
     </div>
-    <img src="images/svg/celebrate.svg" alt="" class="celebrate-title-img">
     <div class="heart-counter">
-      <div class="heart-wrap">
+      <div class="heart-wrap" id="heart-wrap" onclick="handleHeartClick()">
         <img src="images/svg/heart-large.svg" alt="" class="heart-large">
-        <span class="heart-num">11</span>
+        <span class="heart-num" id="heart-num">0</span>
       </div>
       <p class="heart-label">하트를 눌러 축하해 주세요!</p>
     </div>
@@ -277,7 +298,7 @@
       <img src="images/celebrate-couple.png" alt="" class="celebrate-photo">
     </div>
     <div class="celebrate-btns">
-      <div class="cel-btn-col">
+      <div class="cel-btn-col" onclick="kakaoShare()">
         <div class="cel-btn-circle">
           <img src="images/svg/kakao-icon.svg" alt="" class="cel-btn-icon">
         </div>
@@ -297,6 +318,9 @@
 </section>
 
 <div id="toast" class="toast">링크가 복사되었습니다 ✓</div>
+
+<!-- Kakao SDK: developers.kakao.com에서 JavaScript 앱 키를 발급받아 script.js의 KAKAO_APP_KEY에 입력하세요 -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 <script src="script.js"></script>
 </body>
 </html>
