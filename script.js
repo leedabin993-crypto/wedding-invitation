@@ -102,19 +102,26 @@ function initHeart() {
   if (saved) document.getElementById('heart-num').textContent = saved;
 }
 
-function handleHeartClick() {
-  if (localStorage.getItem(HEART_STORAGE_KEY)) return;
+function handleHeartClick(e) {
+  const wrap = document.getElementById('heart-wrap');
+  const rect = wrap.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
 
+  // Spawn floating hearts regardless of already-clicked state
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => spawnFloatHeart(cx, cy), i * 80);
+  }
+
+  if (localStorage.getItem(HEART_STORAGE_KEY)) return;
   localStorage.setItem(HEART_STORAGE_KEY, '1');
-  document.getElementById('heart-wrap').classList.add('clicked');
+  wrap.classList.add('clicked');
 
   const el = document.getElementById('heart-num');
-  const current = parseInt(el.textContent) || 0;
-  const next = current + 1;
+  const next = (parseInt(el.textContent) || 0) + 1;
   el.textContent = next;
   localStorage.setItem('wedding_heart_count', next);
 
-  // 하트 팝 애니메이션
   el.style.transform = 'scale(1.4)';
   setTimeout(() => { el.style.transform = ''; }, 300);
 }
@@ -150,8 +157,169 @@ function selectPhoto(idx) {
 }
 
 // ===========================
+// Letter scroll-driven rise
+// ===========================
+function initLetterRise() {
+  const cover = document.getElementById('cover');
+  const letter = document.getElementById('letter');
+  if (!cover || !letter) return;
+
+  // Spacer holds layout space while letter is fixed
+  const spacer = document.createElement('div');
+  spacer.id = 'letter-spacer';
+  letter.parentNode.insertBefore(spacer, letter);
+
+  // Show ~50% of letter card at scroll=0 (matches papite.kr reference)
+  const startPercent = 50;
+  let naturalH = 0;
+
+  function update() {
+    const scrollY = window.scrollY;
+    const coverH = cover.offsetHeight;
+
+    if (scrollY <= coverH) {
+      if (!naturalH) naturalH = letter.offsetHeight;
+      spacer.style.height = naturalH + 'px';
+
+      const progress = scrollY / coverH;
+      const ty = startPercent * (1 - progress);
+
+      // No forced height/overflow — use natural card height for smooth transition
+      letter.style.cssText = `position:fixed;top:0;left:0;width:100%;z-index:10;transform:translateY(${ty}%);`;
+    } else {
+      spacer.style.height = '0';
+      letter.style.cssText = '';
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// ===========================
+// Background Music
+// ===========================
+let musicPlaying = false;
+
+function toggleMusic() {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  if (!audio) return;
+
+  if (musicPlaying) {
+    audio.pause();
+    musicPlaying = false;
+    btn.classList.remove('playing');
+  } else {
+    audio.play().catch(() => {});
+    musicPlaying = true;
+    btn.classList.add('playing');
+  }
+}
+
+// ===========================
+// D-DAY Counter
+// ===========================
+function initDDay() {
+  const el = document.getElementById('dday-num');
+  if (!el) return;
+  const wedding = new Date('2027-04-11');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.ceil((wedding - today) / (1000 * 60 * 60 * 24));
+  el.textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day' : `D+${Math.abs(diff)}`;
+}
+
+// ===========================
+// Parents two-phase scroll
+// ===========================
+function initParentsScroll() {
+  const wrapper = document.getElementById('parents-wrapper');
+  if (!wrapper) return;
+
+  const phase1 = wrapper.querySelector('.parents-phase-1');
+  const phase2 = wrapper.querySelector('.parents-phase-2');
+  const parentsTop = wrapper.querySelector('.parents-top');
+  const groomCol = document.getElementById('groom-col');
+  const brideCol = document.getElementById('bride-col');
+  const ringWrap = document.getElementById('ring-wrap');
+
+  let ringAnimated = false;
+
+  function update() {
+    const rect = wrapper.getBoundingClientRect();
+    const wrapperHeight = wrapper.offsetHeight;
+    const viewportHeight = window.innerHeight;
+    const scrolled = -rect.top;
+    const maxScroll = wrapperHeight - viewportHeight;
+    const p = Math.max(0, Math.min(1, scrolled / maxScroll));
+
+    if (p >= 0.05) parentsTop.classList.add('p-visible');
+    if (p >= 0.20) groomCol.classList.add('p-visible');
+    if (p >= 0.35) brideCol.classList.add('p-visible');
+
+    if (p >= 0.60) {
+      phase1.classList.add('p-out');
+      phase2.classList.add('p-in');
+    } else {
+      phase1.classList.remove('p-out');
+      phase2.classList.remove('p-in');
+      ringAnimated = false;
+      ringWrap.classList.remove('ring-animate');
+    }
+
+    if (p >= 0.75 && !ringAnimated) {
+      ringAnimated = true;
+      ringWrap.classList.add('ring-animate');
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// ===========================
+// Floating hearts
+// ===========================
+function spawnFloatHeart(x, y) {
+  const svg = `<svg width="28" height="25" viewBox="0 0 30 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 27L12.825 25.0578C5.1 18.1864 0 13.6545 0 8.09264C0 3.56076 3.63 0 8.25 0C10.86 0 13.365 1.19183 15 3.0752C16.635 1.19183 19.14 0 21.75 0C26.37 0 30 3.56076 30 8.09264C30 13.6545 24.9 18.1864 17.175 25.0725L15 27Z" fill="#2A2420"/></path></svg>`;
+  const el = document.createElement('div');
+  el.className = 'float-heart';
+  el.innerHTML = svg;
+  const spread = (Math.random() - 0.5) * 60;
+  el.style.left = (x + spread - 14) + 'px';
+  el.style.top = (y - 14) + 'px';
+  document.body.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+
+// ===========================
+// Scroll Reveal
+// ===========================
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ===========================
 // Init
 // ===========================
 document.addEventListener('DOMContentLoaded', () => {
   initHeart();
+  initLetterRise();
+  initParentsScroll();
+  initDDay();
+  initScrollReveal();
 });

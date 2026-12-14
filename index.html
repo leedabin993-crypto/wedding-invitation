@@ -21,6 +21,9 @@
     <div class="cover-photo-dark"></div>
     <img src="images/cover-photo.png" alt="" class="cover-photo-img">
   </div>
+  <button id="music-btn" class="music-btn" onclick="toggleMusic()" aria-label="음악 재생">
+    <span class="music-note">♪</span>
+  </button>
   <div class="cover-content">
     <div class="cover-titles">
       <p class="cover-to-our-wedding">To our Wedding</p>
@@ -54,47 +57,81 @@
 </section>
 
 <!-- ④ Parents -->
+<div id="parents-wrapper">
 <section id="parents">
   <div class="sec-bg">
     <div class="sec-bg-color" style="background:#131313;"></div>
   </div>
-  <div class="parents-top">
-    <div class="bird-wrap bird-2">
-      <img src="images/bird-icon-2.png" alt="" class="bird-sprite-2">
+
+  <!-- Phase 1: childhood photos -->
+  <div class="parents-phase-1">
+    <div class="parents-top">
+      <div class="bird-wrap bird-2">
+        <img src="images/bird-icon-2.png" alt="" class="bird-sprite-2">
+      </div>
+      <img src="images/svg/were-getting-married.svg" alt="" class="were-getting-married-img">
     </div>
-    <img src="images/svg/were-getting-married.svg" alt="" class="were-getting-married-img">
-  </div>
-  <div class="parents-photos">
-    <div class="photo-col">
-      <div class="photo-box">
-        <div class="photo-box-dark"></div>
-        <div class="photo-overflow">
-          <img src="images/groom-child.png" alt="" class="groom-photo">
+    <div class="parents-photos">
+      <div class="photo-col" id="groom-col">
+        <div class="photo-box">
+          <div class="photo-box-dark"></div>
+          <div class="photo-overflow">
+            <img src="images/groom-child.png" alt="" class="groom-photo">
+          </div>
+        </div>
+        <div class="photo-info">
+          <p>허중만 · 김은경의</p>
+          <p>셋째 아들</p>
         </div>
       </div>
-      <div class="photo-info">
-        <p>허중만 · 김은경의</p>
-        <p>셋째 아들</p>
-      </div>
-    </div>
-    <div class="photo-col">
-      <div class="photo-box">
-        <div class="photo-box-dark"></div>
-        <div class="photo-overflow">
-          <img src="images/bride-child.png" alt="" class="bride-photo">
+      <div class="photo-col" id="bride-col">
+        <div class="photo-box">
+          <div class="photo-box-dark"></div>
+          <div class="photo-overflow">
+            <img src="images/bride-child.png" alt="" class="bride-photo">
+          </div>
         </div>
-      </div>
-      <div class="photo-info">
-        <p>이현준 · 정유미의</p>
-        <p>외동 딸</p>
+        <div class="photo-info">
+          <p>이현준 · 정유미의</p>
+          <p>외동 딸</p>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Phase 2: adult couple photos + ring -->
+  <div class="parents-phase-2">
+    <div class="parents-adult-cols">
+      <div class="adult-col">
+        <div class="adult-photo-box">
+          <img src="images/groom-adult.jpg" alt="">
+        </div>
+        <div class="adult-info">
+          <img src="images/svg/groom.svg" alt="groom" class="adult-label-img groom-label">
+          <p class="adult-name">허재호</p>
+        </div>
+      </div>
+      <div class="adult-col">
+        <div class="adult-photo-box">
+          <img src="images/bride-adult.jpg" alt="">
+        </div>
+        <div class="adult-info">
+          <img src="images/svg/bride.svg" alt="bride" class="adult-label-img bride-label">
+          <p class="adult-name">이다빈</p>
+        </div>
+      </div>
+      <div class="ring-wrap" id="ring-wrap">
+        <img src="images/ring.png" alt="" class="ring-img">
+      </div>
+    </div>
+  </div>
+
 </section>
+</div>
 
 <!-- ⑤ Calendar -->
 <section id="calendar-sec">
-  <div class="cal-header">
+  <div class="cal-header reveal">
     <div class="cal-title-group">
       <div class="bird-wrap bird-1">
         <img src="images/bird-icon.png" alt="" class="bird-sprite">
@@ -116,7 +153,7 @@
       </div>
     </div>
   </div>
-  <div class="cal-wrap">
+  <div class="cal-wrap reveal reveal-d1">
     <img src="images/svg/411-sun.svg" alt="" class="four-eleven-img">
     <div class="cal-grid">
       <div class="cal-weeknames">
@@ -173,13 +210,24 @@
           <span class="cal-date empty"></span>
         </div>
       </div>
+      <img src="images/svg/line.svg" alt="" class="cal-line">
     </div>
+    <div class="dday-row">
+      <span class="dday-label">재호 <svg width="10" height="9" viewBox="0 0 30 27" fill="none" xmlns="http://www.w3.org/2000/svg" class="dday-heart-icon"><path d="M15 27L12.825 25.0578C5.1 18.1864 0 13.6545 0 8.09264C0 3.56076 3.63 0 8.25 0C10.86 0 13.365 1.19183 15 3.0752C16.635 1.19183 19.14 0 21.75 0C26.37 0 30 3.56076 30 8.09264C30 13.6545 24.9 18.1864 17.175 25.0725L15 27Z" fill="#2a2420"/></svg> 다빈의 결혼식까지</span>
+      <span class="dday-num" id="dday-num">D-</span>
+    </div>
+    <a href="https://calendar.google.com/calendar/event?action=TEMPLATE&text=허재호+이다빈+결혼식&dates=20270411T020000Z/20270411T040000Z&details=웨딩시티+아모르홀+8층&location=서울특별시+구로구+새말로+97+신도림테크노마트&ctz=Asia/Seoul" target="_blank" class="cal-add-btn">
+      <div class="icon-clip">
+        <img src="images/svg/icon-calendar-dark.svg" alt="" class="icon-24">
+      </div>
+      <span>캘린더에 추가하기</span>
+    </a>
   </div>
 </section>
 
 <!-- ⑥ Location -->
 <section id="location">
-  <div class="location-top">
+  <div class="location-top reveal">
     <img src="images/svg/location.svg" alt="" class="location-title-img">
     <div class="location-detail">
       <div class="venue-info">
@@ -218,8 +266,8 @@
     <div class="info-dark-black"></div>
     <img src="images/dark-couple.jpg" alt="" class="info-dark-img">
   </div>
-  <img src="images/svg/information.svg" alt="" class="info-title-img">
-  <div class="info-box">
+  <img src="images/svg/information.svg" alt="" class="info-title-img reveal">
+  <div class="info-box reveal reveal-d1">
     <div class="info-item">
       <h3>주차 안내</h3>
       <p>테크노마트 지하주차장 (B3~B7)<br>주차요원의 안내를 받아 이용해 주세요.</p>
@@ -244,8 +292,8 @@
 
 <!-- ⑧ Photo Book -->
 <section id="gallery">
-  <img src="images/svg/photo-book.svg" alt="" class="gallery-title-img">
-  <div class="gallery-layout">
+  <img src="images/svg/photo-book.svg" alt="" class="gallery-title-img reveal">
+  <div class="gallery-layout reveal reveal-d1">
     <div class="gallery-main">
       <img src="images/gallery/g1.jpg" alt="" class="gallery-main-img" id="gallery-main-img">
     </div>
@@ -280,7 +328,7 @@
 
 <!-- ⑨ Last -->
 <section id="last">
-  <div class="last-top">
+  <div class="last-top reveal">
     <div class="last-title-group">
       <div class="bird-wrap bird-last">
         <img src="images/bird-icon.png" alt="" class="bird-sprite">
@@ -318,6 +366,7 @@
 </section>
 
 <div id="toast" class="toast">링크가 복사되었습니다 ✓</div>
+<audio id="bg-music" src="audio/wedding-song.mp3" loop preload="auto"></audio>
 
 <!-- Kakao SDK: developers.kakao.com에서 JavaScript 앱 키를 발급받아 script.js의 KAKAO_APP_KEY에 입력하세요 -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
