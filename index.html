@@ -9,7 +9,7 @@
   <meta property="og:image" content="images/cover.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Herr+Von+Muellerhoff&family=Beau+Rivage&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,52 +17,39 @@
 
 <!-- ① Cover -->
 <section id="cover">
-  <div class="sec-bg">
-    <div class="sec-bg-color" style="background:#131313;"></div>
-    <img src="images/bg-texture.png" alt="" class="sec-bg-texture blend-darken">
+  <div class="cover-photo-bg">
+    <div class="cover-photo-dark"></div>
+    <img src="images/cover-photo.png" alt="" class="cover-photo-img">
   </div>
   <div class="cover-content">
-    <img src="images/svg/wedding-day.svg" alt="" class="wedding-day-title">
-    <div class="cover-frame-wrap">
-      <div class="cover-frame-inner">
-        <img src="images/cover-frame.png" alt="" class="cover-frame-img">
-      </div>
-      <img src="images/cover-mask.png" alt="" class="cover-mask-img">
-    </div>
-    <div class="cover-info-rows">
-      <div class="info-row">
-        <div class="icon-clip">
-          <img src="images/svg/icon-calendar-dark.svg" alt="" class="icon-24">
-        </div>
-        <span class="info-text-dark">2027. 04. 11 (SUN) 11AM</span>
-      </div>
-      <div class="info-row">
-        <div class="icon-clip">
-          <img src="images/svg/icon-location-dark.svg" alt="" class="icon-24">
-        </div>
-        <span class="info-text-dark pretendard">웨딩시티 아모르홀 8F</span>
+    <div class="cover-titles">
+      <p class="cover-to-our-wedding">To our Wedding</p>
+      <div class="cover-names-row">
+        <span class="cover-name-kr">허재호</span>
+        <span class="cover-name-and">And</span>
+        <span class="cover-name-kr">이다빈</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ② Dark Photo -->
-<section id="dark-photo">
-  <div class="dark-photo-bg">
-    <img src="images/dark-couple.jpg" alt="" class="dark-photo-img">
+    <div class="cover-date-info">
+      <p class="cover-info-line">2027. 04. 11 (SUN) 11AM</p>
+      <p class="cover-info-line">웨딩시티 아모르홀 8F</p>
+    </div>
   </div>
 </section>
 
 <!-- ③ Letter -->
 <section id="letter">
   <div class="sec-bg">
-    <div class="sec-bg-color" style="background:#fdfcf6;"></div>
+    <div class="sec-bg-color" style="background:#ffffff;"></div>
     <img src="images/bg-texture.png" alt="" class="sec-bg-texture blend-darken letter-texture-opacity">
   </div>
   <div class="letter-content">
     <img src="images/svg/dear-love.svg" alt="" class="dear-love-img">
     <img src="images/svg/star.svg" alt="" class="star-sep">
     <p class="letter-text">평범한 하루도 특별하게 만들어주는 당신과<br>앞으로 펼쳐질 수많은 날들을<br>함께 채워가고 싶습니다.<br><br>함께여서 더 빛나는 봄날,<br>서로의 가장 든든한 편이 되어줄<br>저희의 소중한 약속의 자리에<br>귀한 걸음으로 함께해 주시면 감사하겠습니다.</p>
+  </div>
+  <div class="letter-envelope">
+    <img src="images/letter-envelope.png" alt="" class="letter-envelope-img">
   </div>
 </section>
 
@@ -73,8 +60,8 @@
     <img src="images/bg-texture.png" alt="" class="sec-bg-texture parents-texture-opacity">
   </div>
   <div class="parents-top">
-    <div class="bird-wrap bird-1">
-      <img src="images/bird-icon.png" alt="" class="bird-sprite">
+    <div class="bird-wrap bird-2">
+      <img src="images/bird-icon-2.png" alt="" class="bird-sprite-2">
     </div>
     <img src="images/svg/were-getting-married.svg" alt="" class="were-getting-married-img">
   </div>
@@ -222,6 +209,15 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ⑦ Information -->
+<section id="information">
+  <div class="info-dark-bg">
+    <div class="info-dark-black"></div>
+    <img src="images/dark-couple.jpg" alt="" class="info-dark-img">
+  </div>
+  <p class="info-title">Information</p>
   <div class="info-box">
     <div class="info-item">
       <h3>주차 안내</h3>
@@ -245,7 +241,7 @@
   </div>
 </section>
 
-<!-- ⑦ Gallery -->
+<!-- ⑧ Gallery -->
 <section id="gallery">
   <img src="images/svg/gallery.svg" alt="" class="gallery-title-img">
   <div class="gallery-layout">

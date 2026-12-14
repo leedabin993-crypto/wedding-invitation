@@ -92,7 +92,7 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   max-width: none;
   pointer-events: none;
 }
-/* Bird crop for parents & calendar sections */
+/* Bird crop for calendar section */
 .bird-1 .bird-sprite {
   width: 224px;
   height: 150px;
@@ -105,6 +105,20 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   height: 127px;
   left: -5px;
   top: -3px;
+}
+/* New bird icon for parents section (object-bottom, full cover) */
+.bird-2 {
+  overflow: hidden;
+}
+.bird-sprite-2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  pointer-events: none;
+  max-width: none;
 }
 
 /* Toast */
@@ -135,12 +149,34 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
    =========================== */
 #cover {
   position: relative;
+  height: 800px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 80px 30px;
-  gap: 42px;
+  justify-content: space-between;
+  padding: 40px 40px 80px;
+}
+.cover-photo-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cover-photo-dark {
+  position: absolute;
+  inset: 0;
+  background: #0b0908;
+}
+.cover-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 110%;
+  height: 111%;
+  left: -5%;
+  top: -4%;
+  object-fit: cover;
+  max-width: none;
+  pointer-events: none;
 }
 .cover-content {
   position: relative;
@@ -148,75 +184,58 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 42px;
+  justify-content: space-between;
   width: 100%;
+  flex: 1;
+  min-height: 0;
 }
-.wedding-day-title {
-  width: 169.453px;
-  height: 49.734px;
-  flex-shrink: 0;
-}
-.cover-frame-wrap {
-  position: relative;
-  width: 192px;
-  height: 375px;
-  flex-shrink: 0;
-}
-.cover-frame-inner {
-  position: relative;
-  width: 192px;
-  aspect-ratio: 968 / 1895;
-  overflow: hidden;
-}
-.cover-frame-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  max-width: none;
-}
-.cover-mask-img {
-  position: absolute;
-  left: calc(50% + 0.5px);
-  top: calc(50% + 0.5px);
-  transform: translate(-50%, -50%);
-  width: 191px;
-  height: 374px;
-  object-fit: cover;
-  pointer-events: none;
-  max-width: none;
-}
-.cover-info-rows {
+.cover-titles {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   align-items: center;
-  justify-content: center;
+  color: #f8f5e8;
+  white-space: nowrap;
+  text-align: center;
 }
-
-/* ===========================
-   ② Dark Photo
-   =========================== */
-#dark-photo {
-  position: relative;
-  height: 533px;
-  overflow: hidden;
-  background: #000;
+.cover-to-our-wedding {
+  font-family: 'Herr Von Muellerhoff', cursive;
+  font-size: 68px;
+  line-height: normal;
+  text-transform: capitalize;
 }
-.dark-photo-bg {
-  position: absolute;
-  inset: 0;
+.cover-names-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: #f8f5e8;
 }
-.dark-photo-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.3;
-  max-width: none;
+.cover-name-kr {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+}
+.cover-name-and {
+  font-family: 'Beau Rivage', cursive;
+}
+.cover-date-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cover-info-line {
+  font-size: 14px;
+  color: #f8f5e8;
+  text-align: center;
+  line-height: normal;
+}
+.cover-info-line:first-child {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 300;
+}
+.cover-info-line:last-child {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 300;
 }
 
 /* ===========================
@@ -228,7 +247,7 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 130px 36px;
+  padding: 130px 36px 220px;
 }
 .letter-content {
   position: relative;
@@ -238,6 +257,24 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   align-items: center;
   gap: 26px;
   width: 100%;
+}
+.letter-envelope {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 390px;
+  height: 274px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.letter-envelope-img {
+  position: absolute;
+  width: 103.6%;
+  height: 103.86%;
+  left: -1.8%;
+  top: 23.12%;
+  max-width: none;
+  object-fit: cover;
 }
 .dear-love-img {
   width: 135.656px;
@@ -270,7 +307,7 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   flex-direction: column;
   align-items: center;
   padding: 130px 30px;
-  gap: 56px;
+  gap: 68px;
 }
 .parents-top {
   position: relative;
@@ -606,7 +643,56 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
 }
 
 /* ===========================
-   ⑦ Gallery
+   ⑦ Information
+   =========================== */
+#information {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 130px 20px;
+  overflow: hidden;
+}
+.info-dark-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.info-dark-black {
+  position: absolute;
+  inset: 0;
+  background: black;
+}
+.info-dark-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  max-width: none;
+}
+.info-title {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 48px;
+  color: white;
+  text-align: center;
+  white-space: nowrap;
+  line-height: normal;
+}
+#information .info-box {
+  position: relative;
+  z-index: 1;
+  padding: 48px 20px;
+}
+
+/* ===========================
+   ⑧ Gallery
    =========================== */
 #gallery {
   background: #131313;
