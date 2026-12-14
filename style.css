@@ -148,19 +148,38 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
 }
 
 /* ===========================
-   ① Cover — pen-write animation
+   ① Cover — animations
    =========================== */
+@keyframes coverZoom {
+  from { transform: scale(1.2); opacity: 0; }
+  to   { transform: scale(1.0); opacity: 0.8; }
+}
 @keyframes penWrite {
   from { clip-path: inset(-20% 100% -20% -10%); }
   to   { clip-path: inset(-20% 0%   -20% -10%); }
 }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cover-photo-img {
+  animation: coverZoom 2s ease-out forwards;
+}
 .cover-to-our-wedding {
-  animation: penWrite 2.2s cubic-bezier(0.6, 0, 0.3, 1) 0.4s both;
+  animation: penWrite 2.2s cubic-bezier(0.6, 0, 0.3, 1) 0.5s both;
+}
+.cover-names-row {
+  animation: fadeInUp 0.75s ease-out 1.9s both;
+}
+.cover-date-info {
+  animation: fadeInUp 0.75s ease-out 2.3s both;
 }
 
 #cover {
   position: relative;
-  height: 800px;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -223,7 +242,7 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
 }
 .cover-name-kr {
   font-family: 'Pretendard', sans-serif;
-  font-weight: 500;
+  font-weight: 300;
 }
 .cover-name-and {
   font-family: 'Beau Rivage', cursive;
@@ -234,19 +253,17 @@ button { border: none; cursor: pointer; background: none; padding: 0; }
   align-items: center;
   gap: 6px;
 }
-.cover-info-line {
-  font-size: 14px;
-  color: #f8f5e8;
-  text-align: center;
-  line-height: normal;
+.cover-date-img {
+  width: 165px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
 }
-.cover-info-line:first-child {
-  font-family: 'Pretendard', sans-serif;
-  font-weight: 300;
-}
-.cover-info-line:last-child {
-  font-family: 'Pretendard', sans-serif;
-  font-weight: 300;
+.cover-venue-img {
+  width: 120px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* ===========================
