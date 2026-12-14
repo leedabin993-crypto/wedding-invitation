@@ -1,0 +1,785 @@
+/* ===========================
+   Reset & Base
+   =========================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard', sans-serif;
+  background: #fdfcf6;
+  max-width: 390px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+img { display: block; }
+a { text-decoration: none; }
+button { border: none; cursor: pointer; background: none; padding: 0; }
+
+/* ===========================
+   Shared Utilities
+   =========================== */
+.pretendard { font-family: 'Pretendard', sans-serif; }
+
+/* Background layer system */
+.sec-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sec-bg-color {
+  position: absolute;
+  inset: 0;
+}
+.sec-bg-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+.blend-darken { mix-blend-mode: darken; }
+.letter-texture-opacity { opacity: 0.6; }
+.parents-texture-opacity { opacity: 0.4; }
+
+/* Icon clip (20px visible area, 24px icon centered) */
+.icon-clip {
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.icon-24 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+}
+.icon-copy-rotate { transform: rotate(180deg); }
+
+/* Info row (icon + text) */
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.info-text-dark {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  color: #f4f0df;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.info-text-light {
+  font-size: 14px;
+  color: #2a2420;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Bird icon sprite */
+.bird-wrap {
+  width: 64px;
+  height: 59px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.bird-sprite {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+/* Bird crop for parents & calendar sections */
+.bird-1 .bird-sprite {
+  width: 224px;
+  height: 150px;
+  left: -87px;
+  top: -5px;
+}
+/* Bird crop for last/celebrate section (flower branch) */
+.bird-last .bird-sprite {
+  width: 190px;
+  height: 127px;
+  left: -5px;
+  top: -3px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.78);
+  color: #fff;
+  font-size: 13px;
+  font-family: 'Pretendard', sans-serif;
+  padding: 10px 20px;
+  border-radius: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+  z-index: 999;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===========================
+   ① Cover
+   =========================== */
+#cover {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 30px;
+  gap: 42px;
+}
+.cover-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px;
+  width: 100%;
+}
+.wedding-day-title {
+  width: 169.453px;
+  height: 49.734px;
+  flex-shrink: 0;
+}
+.cover-frame-wrap {
+  position: relative;
+  width: 192px;
+  height: 375px;
+  flex-shrink: 0;
+}
+.cover-frame-inner {
+  position: relative;
+  width: 192px;
+  aspect-ratio: 968 / 1895;
+  overflow: hidden;
+}
+.cover-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  max-width: none;
+}
+.cover-mask-img {
+  position: absolute;
+  left: calc(50% + 0.5px);
+  top: calc(50% + 0.5px);
+  transform: translate(-50%, -50%);
+  width: 191px;
+  height: 374px;
+  object-fit: cover;
+  pointer-events: none;
+  max-width: none;
+}
+.cover-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===========================
+   ② Dark Photo
+   =========================== */
+#dark-photo {
+  position: relative;
+  height: 533px;
+  overflow: hidden;
+  background: #000;
+}
+.dark-photo-bg {
+  position: absolute;
+  inset: 0;
+}
+.dark-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  max-width: none;
+}
+
+/* ===========================
+   ③ Letter
+   =========================== */
+#letter {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 130px 36px;
+}
+.letter-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+}
+.dear-love-img {
+  width: 135.656px;
+  height: 42.938px;
+  flex-shrink: 0;
+}
+.star-sep {
+  width: 22px;
+  height: 25px;
+  flex-shrink: 0;
+}
+.letter-text {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #2a2420;
+  text-align: center;
+  max-width: 318px;
+  white-space: pre-wrap;
+}
+
+/* ===========================
+   ④ Parents
+   =========================== */
+#parents {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 130px 30px;
+  gap: 56px;
+}
+.parents-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.were-getting-married-img {
+  width: 266.672px;
+  height: 51.188px;
+  flex-shrink: 0;
+}
+.parents-photos {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  width: 160px;
+  flex-shrink: 0;
+}
+.photo-box {
+  position: relative;
+  width: 160px;
+  height: 190px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.photo-box-dark {
+  position: absolute;
+  inset: 0;
+  background: #131313;
+}
+.photo-overflow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* Groom childhood photo crop */
+.groom-photo {
+  position: absolute;
+  max-width: none;
+  width: 421px;
+  height: 489px;
+  left: -130px;
+  top: -67px;
+  pointer-events: none;
+}
+/* Bride childhood photo crop */
+.bride-photo {
+  position: absolute;
+  max-width: none;
+  width: 264px;
+  height: 264px;
+  left: -59px;
+  top: -19px;
+  pointer-events: none;
+}
+.photo-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.photo-info p {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #f4f0df;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ===========================
+   ⑤ Calendar
+   =========================== */
+#calendar-sec {
+  background: #fdfcf6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 130px 0;
+  gap: 80px;
+  overflow: hidden;
+}
+.cal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  justify-content: center;
+}
+.save-the-date-img {
+  width: 169.641px;
+  height: 38.953px;
+  flex-shrink: 0;
+}
+.cal-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.cal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.four-eleven-img {
+  width: 95.625px;
+  height: 33.609px;
+  flex-shrink: 0;
+}
+.cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 280px;
+}
+.cal-weeknames {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #2a2420;
+  text-align: center;
+}
+.cal-weeknames span {
+  flex: 1;
+  text-align: center;
+}
+.cal-line {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cal-weeks {
+  display: flex;
+  flex-direction: column;
+}
+.cal-week {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 6px 0;
+}
+.cal-date {
+  position: relative;
+  width: 40px;
+  height: 28px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nanum Myeongjo', serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #2a2420;
+  text-align: center;
+  letter-spacing: 0.28px;
+}
+.cal-date.empty { visibility: hidden; }
+.cal-11 { color: white; }
+.cal-heart {
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 30px;
+  height: 27px;
+}
+.cal-11-num {
+  position: relative;
+  z-index: 1;
+  font-family: 'Nanum Myeongjo', serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.28px;
+  color: white;
+}
+
+/* ===========================
+   ⑥ Location + Info
+   =========================== */
+#location {
+  background: #fdfcf6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 130px 20px;
+  gap: 80px;
+  overflow: hidden;
+}
+.location-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  width: 100%;
+}
+.location-title-img {
+  width: 109.594px;
+  height: 36.469px;
+  flex-shrink: 0;
+}
+.location-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+.venue-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.venue-name {
+  font-size: 17px;
+  color: #2a2420;
+  text-align: center;
+  white-space: pre;
+  line-height: 1.4;
+}
+.venue-bold { font-family: 'Pretendard', sans-serif; font-weight: 600; }
+.venue-sep { font-family: 'Pretendard', sans-serif; font-weight: 400; }
+.venue-addr-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.venue-addr {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #2a2420;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.copy-addr-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.map-placeholder {
+  background: #3e3e3e;
+  height: 229px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.map-btns {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+}
+.map-btn {
+  background: #2a2420;
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  color: white;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.map-btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.info-box {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 20px;
+  width: 100%;
+  overflow: hidden;
+}
+.info-divider {
+  height: 4px;
+  width: 100%;
+  background: white;
+  box-shadow: inset 0px -1px 1px 0px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: #2a2420;
+  text-align: center;
+  max-width: 316px;
+  width: 100%;
+}
+.info-item h3 {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: normal;
+}
+.info-item p {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ===========================
+   ⑦ Gallery
+   =========================== */
+#gallery {
+  background: #131313;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 46px;
+  padding: 130px 20px;
+  overflow: hidden;
+}
+.gallery-title-img {
+  width: 89.109px;
+  height: 49.734px;
+  flex-shrink: 0;
+}
+.gallery-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+.gallery-main {
+  background: #3e3e3e;
+  height: 410px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  height: 116px;
+  overflow: hidden;
+}
+.gallery-thumb {
+  background: #3e3e3e;
+  width: 96px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ===========================
+   ⑧ Last
+   =========================== */
+#last {
+  background: #fdfcf6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 40px;
+  gap: 80px;
+  overflow: hidden;
+}
+.last-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px;
+  width: 100%;
+}
+.celebrate-title-img {
+  width: 124.031px;
+  height: 40.688px;
+  flex-shrink: 0;
+}
+.heart-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.heart-wrap {
+  position: relative;
+  width: 98px;
+  height: 80px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.heart-large {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 1px);
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 74px;
+}
+.heart-num {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 15px);
+  transform: translateX(-50%);
+  font-family: 'Nanum Myeongjo', serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: white;
+  text-align: center;
+  letter-spacing: 0.48px;
+  width: 40px;
+}
+.heart-label {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #2a2420;
+  text-align: center;
+  letter-spacing: -0.28px;
+  white-space: nowrap;
+}
+.celebrate-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 264px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.celebrate-photo {
+  position: absolute;
+  max-width: none;
+  width: 110.69%;
+  height: 199.98%;
+  left: 0;
+  top: -24.27%;
+  pointer-events: none;
+}
+.celebrate-btns {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.cel-btn-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.cel-btn-circle {
+  background: #e7e3dd;
+  width: 56px;
+  height: 56px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cel-btn-icon {
+  width: 24px;
+  height: 24px;
+}
+.link-icon-wrap {
+  transform: rotate(-30deg);
+  display: flex;
+}
+.cel-btn-label {
+  flex-shrink: 0;
+  display: block;
+}
+.cel-btn-col:first-child .cel-btn-label {
+  width: 30.816px;
+  height: 10.91px;
+}
+.cel-btn-col:last-child .cel-btn-label {
+  width: 20.549px;
+  height: 10.432px;
+}
+.copyright {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #8f8b89;
+  text-align: center;
+  letter-spacing: -0.24px;
+  white-space: nowrap;
+}
